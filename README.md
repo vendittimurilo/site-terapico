@@ -1,2 +1,0 @@
-# site-terapico
-site simples
