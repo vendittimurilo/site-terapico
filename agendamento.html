@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendamento | Clara Monteiro</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif']
+          },
+          colors: {
+            forest: {
+              950: '#071D2B',
+              900: '#10364D',
+              800: '#185675'
+            },
+            sand: {
+              50: '#F0F9FD',
+              100: '#E0F2FA'
+            },
+            warmgold: {
+              400: '#8ED8F5',
+              500: '#55BCE8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: #F0F9FD;
+      overflow-x: hidden;
+    }
+
+    .glass-nav {
+      background: rgba(7, 29, 43, 0.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .form-card {
+      animation: aparecer .9s ease both;
+    }
+
+    .entrada {
+      animation: subir .8s ease both;
+    }
+
+    .campo {
+      transition: all .3s ease;
+    }
+
+    .campo:focus {
+      border-color: #55BCE8;
+      box-shadow: 0 0 0 4px rgba(85,188,232,.15);
+      outline: none;
+    }
+
+    .botao {
+      transition: all .3s ease;
+    }
+
+    .botao:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(24,86,117,.2);
+    }
+
+    .decoracao {
+      animation: flutuar 6s ease-in-out infinite;
+    }
+
+    /* CARTÕES DE MODALIDADE */
+
+    .opcao-modalidade {
+      position: relative;
+      border: 2px solid #dbeaf1;
+      background: #f8fcfe;
+      border-radius: 18px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all .35s ease;
+      text-align: left;
+    }
+
+    .opcao-modalidade:hover {
+      border-color: #8ed8f5;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(85,188,232,.12);
+    }
+
+    .opcao-modalidade.selecionado {
+      border-color: #55bce8;
+      background: #eaf8ff;
+      box-shadow: 0 0 0 4px rgba(85,188,232,.12);
+      transform: translateY(-3px);
+    }
+
+    .opcao-modalidade.selecionado .check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .check {
+      opacity: 0;
+      transform: scale(.5);
+      transition: all .3s ease;
+    }
+
+    /* HORÁRIOS */
+
+    .horario-btn {
+      border: 1px solid #dbeaf1;
+      background: #f8fcfe;
+      padding: 13px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #185675;
+      transition: all .25s ease;
+      cursor: pointer;
+    }
+
+    .horario-btn:hover {
+      border-color: #55bce8;
+      background: #eaf8ff;
+      transform: translateY(-3px);
+    }
+
+    .horario-btn.selecionado {
+      background: #10364d;
+      color: white;
+      border-color: #10364d;
+      box-shadow: 0 6px 15px rgba(16,54,77,.2);
+      transform: scale(1.04);
+    }
+
+    .horario-btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes subir {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes flutuar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="text-stone-700">
+
+  <!-- MENU -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-sky-400/20 border border-sky-300/40 flex items-center justify-center text-sky-300 font-serif text-2xl">
+          C
+        </div>
+
+        <div>
+          <span class="block text-white font-serif text-xl font-semibold">
+            Clara Monteiro
+          </span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-sky-300">
+            Psicoterapia
+          </span>
+        </div>
+      </a>
+
+      <a href="index.html" class="text-sm text-sky-200 hover:text-white transition-colors">
+        ← Voltar ao início
+      </a>
+
+    </div>
+  </header>
+
+  <!-- CONTEÚDO -->
+  <main class="relative min-h-screen pt-32 pb-20 px-6 overflow-hidden">
+
+    <div class="absolute top-32 right-10 w-64 h-64 bg-sky-200/40 rounded-full blur-3xl pointer-events-none decoracao"></div>
+    <div class="absolute bottom-10 left-0 w-72 h-72 bg-blue-200/30 rounded-full blur-3xl pointer-events-none decoracao"></div>
+
+    <div class="relative max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- TEXTO -->
+      <section class="entrada space-y-7">
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-100 border border-sky-200 text-sky-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+          AGENDAMENTO DE CONSULTAS
+        </div>
+
+        <h1 class="text-5xl sm:text-6xl font-serif font-semibold text-forest-950 leading-tight">
+          Seu momento de cuidado começa
+          <span class="italic text-sky-500">aqui.</span>
+        </h1>
+
+        <p class="text-stone-600 leading-relaxed text-base">
+          Reserve um horário para sua consulta psicológica. Escolha a modalidade, informe seus dados e aguarde o contato para confirmar a disponibilidade.
+        </p>
+
+        <div class="space-y-5 pt-4">
+
+          <div class="flex gap-4 items-center">
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 flex items-center justify-center text-sky-700 text-xl">♡</div>
+            <div>
+              <h3 class="font-semibold text-forest-950">Atendimento acolhedor</h3>
+              <p class="text-sm text-stone-500">Um espaço de escuta e respeito.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-center">
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 flex items-center justify-center text-sky-700 text-xl">◷</div>
+            <div>
+              <h3 class="font-semibold text-forest-950">Sessões de 50 minutos</h3>
+              <p class="text-sm text-stone-500">Horários organizados com antecedência.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-center">
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 flex items-center justify-center text-sky-700 text-xl">✧</div>
+            <div>
+              <h3 class="font-semibold text-forest-950">Online ou presencial</h3>
+              <p class="text-sm text-stone-500">Escolha a modalidade mais adequada.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-5">
+          <p class="text-sm text-sky-800 font-medium italic">
+            "Cuidar de si também é uma forma de recomeçar."
+          </p>
+        </div>
+
+      </section>
+
+      <!-- FORMULÁRIO -->
+      <section class="form-card">
+
+        <div class="bg-white rounded-3xl shadow-xl border border-sky-100 p-7 sm:p-10">
+
+          <div class="mb-8">
+            <span class="text-xs uppercase tracking-[0.2em] font-semibold text-sky-600">
+              RESERVE SEU HORÁRIO
+            </span>
+
+            <h2 class="text-3xl font-serif font-semibold text-forest-950 mt-2">
+              Solicitar agendamento
+            </h2>
+
+            <p class="text-sm text-stone-500 mt-2">
+              Preencha os campos abaixo para enviar sua solicitação.
+            </p>
+          </div>
+
+          <form id="agendamento-form" class="space-y-5">
+
+            <!-- NOME -->
+            <div>
+              <label for="nome" class="block text-sm font-semibold text-forest-950 mb-2">
+                Nome completo
+              </label>
+
+              <input type="text" id="nome" required placeholder="Digite seu nome"
+                class="campo w-full px-4 py-3 rounded-xl border border-slate-200 bg-sky-50/40 text-sm">
+            </div>
+
+            <!-- EMAIL -->
+            <div>
+              <label for="email" class="block text-sm font-semibold text-forest-950 mb-2">
+                E-mail
+              </label>
+
+              <input type="email" id="email" required placeholder="seuemail@exemplo.com"
+                class="campo w-full px-4 py-3 rounded-xl border border-slate-200 bg-sky-50/40 text-sm">
+            </div>
+
+            <!-- TELEFONE -->
+            <div>
+              <label for="telefone" class="block text-sm font-semibold text-forest-950 mb-2">
+                Telefone / WhatsApp
+              </label>
+
+              <input type="tel" id="telefone" required placeholder="(11) 99999-9999"
+                class="campo w-full px-4 py-3 rounded-xl border border-slate-200 bg-sky-50/40 text-sm">
+            </div>
+
+            <!-- MODALIDADE ANIMADA -->
+            <div>
+              <label class="block text-sm font-semibold text-forest-950 mb-3">
+                Modalidade de atendimento
+              </label>
+
+              <input type="hidden" id="modalidade" required>
+
+              <div class="grid grid-cols-2 gap-3">
+
+                <button type="button" class="opcao-modalidade" data-modalidade="Online">
+                  <span class="check absolute top-3 right-3 text-sky-600 text-lg">✓</span>
+                  <span class="text-3xl block mb-3">💻</span>
+                  <span class="font-bold text-forest-950 block text-sm">Online</span>
+                  <span class="text-xs text-stone-500 block mt-1">Por videochamada</span>
+                </button>
+
+                <button type="button" class="opcao-modalidade" data-modalidade="Presencial">
+                  <span class="check absolute top-3 right-3 text-sky-600 text-lg">✓</span>
+                  <span class="text-3xl block mb-3">🏢</span>
+                  <span class="font-bold text-forest-950 block text-sm">Presencial</span>
+                  <span class="text-xs text-stone-500 block mt-1">No consultório</span>
+                </button>
+
+              </div>
+
+              <p id="erro-modalidade" class="hidden text-xs text-red-500 mt-2">
+                Selecione uma modalidade de atendimento.
+              </p>
+            </div>
+
+            <!-- DATA -->
+            <div>
+              <label for="data" class="block text-sm font-semibold text-forest-950 mb-2">
+                Data desejada
+              </label>
+
+              <input type="date" id="data" required
+                class="campo w-full px-4 py-3 rounded-xl border border-slate-200 bg-sky-50/40 text-sm">
+            </div>
+
+            <!-- HORÁRIOS ANIMADOS -->
+            <div>
+              <label class="block text-sm font-semibold text-forest-950 mb-3">
+                Escolha o horário desejado
+              </label>
+
+              <input type="hidden" id="horario" required>
+
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" id="lista-horarios">
+
+                <button type="button" class="horario-btn" data-horario="08:00">08:00</button>
+                <button type="button" class="horario-btn" data-horario="09:00">09:00</button>
+                <button type="button" class="horario-btn" data-horario="10:00">10:00</button>
+                <button type="button" class="horario-btn" data-horario="11:00">11:00</button>
+                <button type="button" class="horario-btn" data-horario="13:00">13:00</button>
+                <button type="button" class="horario-btn" data-horario="14:00">14:00</button>
+                <button type="button" class="horario-btn" data-horario="15:00">15:00</button>
+                <button type="button" class="horario-btn" data-horario="16:00">16:00</button>
+                <button type="button" class="horario-btn" data-horario="17:00">17:00</button>
+                <button type="button" class="horario-btn" data-horario="18:00">18:00</button>
+
+              </div>
+
+              <p id="erro-horario" class="hidden text-xs text-red-500 mt-2">
+                Selecione um horário.
+              </p>
+            </div>
+
+            <!-- MENSAGEM -->
+            <div>
+              <label for="mensagem" class="block text-sm font-semibold text-forest-950 mb-2">
+                Mensagem adicional (opcional)
+              </label>
+
+              <textarea id="mensagem" rows="3" placeholder="Escreva alguma observação..."
+                class="campo w-full px-4 py-3 rounded-xl border border-slate-200 bg-sky-50/40 text-sm resize-none"></textarea>
+            </div>
+
+            <!-- BOTÃO -->
+            <button type="submit" id="botao-enviar"
+              class="botao w-full py-4 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm shadow-lg">
+              Solicitar Agendamento →
+            </button>
+
+            <p class="text-xs text-center text-stone-400 leading-relaxed">
+              O envio representa uma solicitação. O horário só estará confirmado após o retorno da profissional.
+            </p>
+
+          </form>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-forest-950 text-slate-300 py-8">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <p class="font-serif text-xl text-white">Clara Monteiro</p>
+      <p class="text-xs mt-2">Psicoterapia • CRP 06/148920</p>
+      <p class="text-xs text-slate-400 mt-4">
+        © 2026 Clara Monteiro. Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // DATA MÍNIMA: HOJE
+    const campoData = document.getElementById("data");
+
+    const hoje = new Date();
+    const ano = hoje.getFullYear();
+    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoje.getDate()).padStart(2, "0");
+
+    campoData.min = `${ano}-${mes}-${dia}`;
+
+    // SELEÇÃO DA MODALIDADE
+    const botoesModalidade = document.querySelectorAll(".opcao-modalidade");
+    const campoModalidade = document.getElementById("modalidade");
+
+    botoesModalidade.forEach(botao => {
+      botao.addEventListener("click", () => {
+        botoesModalidade.forEach(item => item.classList.remove("selecionado"));
+
+        botao.classList.add("selecionado");
+        campoModalidade.value = botao.dataset.modalidade;
+
+        document.getElementById("erro-modalidade").classList.add("hidden");
+      });
+    });
+
+    // SELEÇÃO DO HORÁRIO
+    const botoesHorario = document.querySelectorAll(".horario-btn");
+    const campoHorario = document.getElementById("horario");
+
+    botoesHorario.forEach(botao => {
+      botao.addEventListener("click", () => {
+        botoesHorario.forEach(item => item.classList.remove("selecionado"));
+
+        botao.classList.add("selecionado");
+        campoHorario.value = botao.dataset.horario;
+
+        document.getElementById("erro-horario").classList.add("hidden");
+      });
+    });
+
+    // ENVIO E REDIRECIONAMENTO
+    document.getElementById("agendamento-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const modalidade = campoModalidade.value;
+      const horario = campoHorario.value;
+
+      if (!modalidade) {
+        document.getElementById("erro-modalidade").classList.remove("hidden");
+        return;
+      }
+
+      if (!horario) {
+        document.getElementById("erro-horario").classList.remove("hidden");
+        return;
+      }
+
+      const dados = {
+        protocolo: "CM-" + Date.now(),
+        nome: document.getElementById("nome").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        whatsapp: document.getElementById("telefone").value.trim(),
+        modalidade: modalidade,
+        tipo: "Consulta de Psicoterapia",
+        data: campoData.value.split("-").reverse().join("/"),
+        horario: horario,
+        valor: "R$ 180,00",
+        obs: document.getElementById("mensagem").value.trim() || "Nenhuma observação informada."
+      };
+
+      // Guarda os dados para a página de confirmação
+      sessionStorage.setItem("ultimoAgendamento", JSON.stringify(dados));
+
+      // Vai diretamente para a confirmação
+      window.location.href = "confirmacao.html";
+    });
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agendamento | Clara Monteiro Psicoterapia</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          },
+          colors: {
+            forest: {
+              950: '#071D2B',
+              900: '#10364D',
+              800: '#185675',
+            },
+            sand: {
+              50: '#F0F9FD',
+              100: '#E0F2FA',
+            },
+            warmgold: {
+              400: '#8ED8F5',
+              500: '#55BCE8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    .glass-nav {
+      background: rgba(7, 29, 43, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .fade-in {
+      animation: aparecer 0.9s ease forwards;
+    }
+
+    .fade-up {
+      animation: subir 0.9s ease forwards;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes subir {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .floating {
+      animation: flutuar 5s ease-in-out infinite;
+    }
+
+    @keyframes flutuar {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-stone-700 bg-sand-50 antialiased">
+
+  <!-- CABEÇALHO -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-warmgold-500/20 border border-warmgold-400/40 flex items-center justify-center text-warmgold-400 font-serif text-xl font-semibold">
+          C
+        </div>
+
+        <div class="leading-tight">
+          <span class="block text-white font-serif text-xl font-semibold tracking-wide">
+            Clara Monteiro
+          </span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-warmgold-400">
+            Psicoterapia • CRP 06/148920
+          </span>
+        </div>
+      </a>
+
+      <a href="index.html"
+        class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-all">
+        Voltar ao Início
+      </a>
+
+    </div>
+  </header>
+
+  <!-- CONTEÚDO -->
+  <main class="pt-32 pb-24 min-h-screen relative overflow-hidden">
+
+    <!-- DECORAÇÕES -->
+    <div class="absolute top-32 -left-20 w-72 h-72 bg-sky-200/40 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-20 -right-20 w-80 h-80 bg-cyan-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-3xl mx-auto px-6 relative z-10">
+
+      <div class="bg-white rounded-3xl border border-sky-100 shadow-xl overflow-hidden fade-up">
+
+        <!-- TOPO -->
+        <div class="bg-forest-950 text-white px-8 py-12 text-center space-y-5">
+
+          <div class="w-20 h-20 rounded-full bg-emerald-400/15 border border-emerald-300/40 text-emerald-300 flex items-center justify-center mx-auto text-4xl font-bold floating">
+            ✓
+          </div>
+
+          <span class="inline-block text-xs uppercase tracking-[0.2em] text-warmgold-400 font-semibold">
+            Solicitação recebida
+          </span>
+
+          <h1 class="text-3xl sm:text-5xl font-serif font-semibold">
+            Obrigado pelo contato!
+          </h1>
+
+          <p class="text-sm text-sky-100 max-w-lg mx-auto leading-relaxed">
+            Olá, <strong id="conf-nome-topo" class="text-white">Paciente</strong>.
+            Sua solicitação de agendamento foi registrada.
+            Agora, aguarde a confirmação da disponibilidade do horário.
+          </p>
+
+        </div>
+
+        <!-- DETALHES -->
+        <div class="p-8 sm:p-10 space-y-8">
+
+          <!-- PROTOCOLO -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-sky-100">
+
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">
+                Protocolo da solicitação
+              </p>
+
+              <p id="conf-protocolo" class="text-xl font-bold text-forest-950 mt-1">
+                CM-000000
+              </p>
+            </div>
+
+            <span class="px-4 py-2 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+              Aguardando confirmação
+            </span>
+
+          </div>
+
+          <!-- INFORMAÇÕES -->
+          <div class="grid sm:grid-cols-2 gap-7 text-sm">
+
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">
+                Paciente
+              </p>
+              <p id="conf-nome" class="font-semibold text-forest-950 mt-1">
+                —
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">
+                Contato
+              </p>
+              <p id="conf-contato" class="font-semibold text-forest-950 mt-1 break-words">
+                —
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">
+                Tipo de sessão
+              </p>
+              <p id="conf-tipo" class="font-semibold text-forest-950 mt-1">
+                —
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">
+                Modalidade
+              </p>
+              <p id="conf-modalidade" class="font-semibold text-forest-950 mt-1">
+                —
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">
+                Data e horário
+              </p>
+              <p id="conf-data-hora" class="font-semibold text-forest-950 mt-1">
+                —
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">
+                Investimento
+              </p>
+              <p id="conf-valor" class="font-semibold text-forest-950 mt-1">
+                —
+              </p>
+            </div>
+
+          </div>
+
+          <!-- OBSERVAÇÕES -->
+          <div class="p-5 rounded-2xl bg-sand-100 border border-sky-100 text-xs text-stone-600 leading-relaxed">
+
+            <strong class="text-forest-950 block mb-2">
+              Observações registradas
+            </strong>
+
+            <span id="conf-obs">—</span>
+
+          </div>
+
+          <!-- ENVIO -->
+          <div class="space-y-4 pt-2">
+
+            <div class="text-center">
+              <h2 class="font-serif text-2xl text-forest-950">
+                Compartilhe sua solicitação
+              </h2>
+
+              <p class="text-xs text-stone-500 mt-1">
+                Escolha uma das opções para abrir uma mensagem com os dados do agendamento.
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+
+              <a id="btn-whatsapp"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-4 px-5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm text-center transition-all shadow-md hover:shadow-lg hover:-translate-y-1">
+                Enviar pelo WhatsApp
+              </a>
+
+              <a id="btn-email"
+                href="#"
+                class="py-4 px-5 rounded-full bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm text-center transition-all shadow-md hover:shadow-lg hover:-translate-y-1">
+                Enviar por E-mail
+              </a>
+
+            </div>
+
+            <p class="text-center text-[11px] text-stone-400 leading-relaxed">
+              O envio depende da abertura do aplicativo e da confirmação pelo próprio usuário.
+            </p>
+
+          </div>
+
+          <!-- RODAPÉ -->
+          <div class="pt-6 border-t border-sky-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+
+            <a href="agendamento.html"
+              class="text-stone-500 hover:text-forest-950 font-medium transition">
+              ← Fazer outro agendamento
+            </a>
+
+            <a href="index.html"
+              class="text-forest-900 hover:text-sky-500 font-semibold transition">
+              Voltar para a página inicial →
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-stone-400 mt-8">
+        Clara Monteiro • Psicoterapia e Saúde Emocional
+      </p>
+
+    </div>
+  </main>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const rawData = sessionStorage.getItem('ultimoAgendamento');
+
+    let dados;
+
+    try {
+      dados = rawData ? JSON.parse(rawData) : null;
+    } catch (erro) {
+      dados = null;
+    }
+
+    // Caso não existam dados salvos
+    if (!dados || !dados.nome) {
+      document.querySelector('main').innerHTML = `
+        <div class="max-w-xl mx-auto px-6 pt-20 text-center">
+          <div class="bg-white rounded-3xl p-10 shadow-xl border border-sky-100">
+            <div class="text-5xl mb-5">📅</div>
+            <h1 class="font-serif text-3xl text-forest-950 mb-4">
+              Nenhuma solicitação encontrada
+            </h1>
+            <p class="text-sm text-stone-500 mb-7">
+              Para visualizar os detalhes, realize um agendamento primeiro.
+            </p>
+            <a href="agendamento.html"
+              class="inline-block px-7 py-3 rounded-full bg-forest-900 text-white font-semibold hover:bg-forest-800 transition">
+              Fazer agendamento
+            </a>
+          </div>
+        </div>
+      `;
+    } else {
+
+      // Preenche os dados
+      document.getElementById('conf-nome-topo').textContent = dados.nome || 'Paciente';
+      document.getElementById('conf-protocolo').textContent = dados.protocolo || 'Não informado';
+      document.getElementById('conf-nome').textContent = dados.nome || '—';
+
+      document.getElementById('conf-contato').textContent =
+        `${dados.whatsapp || '—'} • ${dados.email || '—'}`;
+
+      document.getElementById('conf-tipo').textContent = dados.tipo || '—';
+      document.getElementById('conf-modalidade').textContent = dados.modalidade || '—';
+
+      document.getElementById('conf-data-hora').textContent =
+        `${dados.data || '—'} às ${dados.horario || '—'}`;
+
+      document.getElementById('conf-valor').textContent = dados.valor || 'A combinar';
+      document.getElementById('conf-obs').textContent = dados.obs || 'Nenhuma observação informada.';
+
+      // Mensagem para WhatsApp
+      const telefoneClinica = '5511996702390';
+
+      const textoWhatsApp = encodeURIComponent(
+        `Olá! Gostaria de compartilhar minha solicitação de agendamento.\n\n` +
+        `Protocolo: ${dados.protocolo || 'Não informado'}\n` +
+        `Nome: ${dados.nome || 'Não informado'}\n` +
+        `Sessão: ${dados.tipo || 'Não informado'}\n` +
+        `Modalidade: ${dados.modalidade || 'Não informado'}\n` +
+        `Data e horário: ${dados.data || 'Não informado'} às ${dados.horario || 'Não informado'}\n` +
+        `E-mail: ${dados.email || 'Não informado'}`
+      );
+
+      document.getElementById('btn-whatsapp').href =
+        `https://wa.me/${telefoneClinica}?text=${textoWhatsApp}`;
+
+      // Mensagem para e-mail
+      const assuntoEmail = encodeURIComponent(
+        `Solicitação de agendamento - ${dados.protocolo || 'Clara Monteiro'}`
+      );
+
+      const corpoEmail = encodeURIComponent(
+        `Olá, Clara Monteiro!\n\n` +
+        `Gostaria de compartilhar minha solicitação de agendamento.\n\n` +
+        `Protocolo: ${dados.protocolo || 'Não informado'}\n` +
+        `Paciente: ${dados.nome || 'Não informado'}\n` +
+        `E-mail: ${dados.email || 'Não informado'}\n` +
+        `Sessão: ${dados.tipo || 'Não informado'}\n` +
+        `Modalidade: ${dados.modalidade || 'Não informado'}\n` +
+        `Data e horário: ${dados.data || 'Não informado'} às ${dados.horario || 'Não informado'}\n` +
+        `Valor: ${dados.valor || 'A combinar'}\n\n` +
+        `Atenciosamente.`
+      );
+
+      document.getElementById('btn-email').href =
+        `mailto:vendittifeitosamurilo@gmail.com?subject=${assuntoEmail}&body=${corpoEmail}`;
+    }
+  </script>
+
+</body>
+</html>
