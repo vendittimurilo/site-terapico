@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agendamento Concluído | Clara Monteiro Psicoterapia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          },
+          colors: {
+            forest: {
+              950: '#0D1D19',
+              900: '#132A24',
+              800: '#1C3D34',
+            },
+            sand: {
+              50: '#FAF8F5',
+              100: '#F2EFE9',
+            },
+            warmgold: {
+              400: '#D4B28C',
+              500: '#C69C6D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-nav {
+      background: rgba(13, 29, 25, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="font-sans text-stone-700 bg-sand-50 antialiased selection:bg-forest-900 selection:text-sand-50">
+
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-warmgold-500/20 border border-warmgold-400/40 flex items-center justify-center text-warmgold-400 font-serif text-xl font-semibold">
+          C
+        </div>
+        <div class="leading-tight">
+          <span class="block text-white font-serif text-xl font-semibold tracking-wide">Clara Monteiro</span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-warmgold-400">Psicoterapia • CRP 06/148920</span>
+        </div>
+      </a>
+
+      <a href="index.html" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-all">
+        Voltar ao Início
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO DE CONFIRMAÇÃO -->
+  <main class="pt-32 pb-24 min-h-screen">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="bg-white rounded-3xl border border-stone-200/90 shadow-xl overflow-hidden">
+        
+        <!-- Topo Verde de Sucesso -->
+        <div class="bg-forest-950 text-white px-8 py-10 text-center space-y-4">
+          <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center mx-auto text-3xl font-bold">
+            ✓
+          </div>
+          <span class="inline-block text-xs uppercase tracking-[0.2em] text-warmgold-400 font-semibold">
+            Solicitação Concluída
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-serif font-semibold">
+            Agendamento registrado com sucesso!
+          </h1>
+          <p class="text-sm text-stone-300 max-w-lg mx-auto leading-relaxed">
+            Olá, <strong id="conf-nome-topo" class="text-white">Paciente</strong>. Recebemos os dados da sua consulta. Utilize os botões abaixo para enviar seu comprovante diretamente pelo WhatsApp ou E-mail.
+          </p>
+        </div>
+
+        <!-- Detalhes do Comprovante -->
+        <div class="p-8 sm:p-10 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Protocolo de Reserva</p>
+              <p id="conf-protocolo" class="text-lg font-bold text-forest-950">CM-000000</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+              Aguardando Confirmação de Horário
+            </span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6 text-sm">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Paciente</p>
+              <p id="conf-nome" class="font-semibold text-forest-950 mt-1">—</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Contato</p>
+              <p id="conf-contato" class="font-semibold text-forest-950 mt-1">—</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Tipo de Sessão</p>
+              <p id="conf-tipo" class="font-semibold text-forest-950 mt-1">—</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Modalidade</p>
+              <p id="conf-modalidade" class="font-semibold text-forest-950 mt-1">—</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Data e Horário</p>
+              <p id="conf-data-hora" class="font-semibold text-forest-950 mt-1">—</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Investimento</p>
+              <p id="conf-valor" class="font-semibold text-forest-950 mt-1">R$ 180,00</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sand-100 text-xs text-stone-600 leading-relaxed">
+            <strong class="text-forest-950">Observações registradas:</strong>
+            <span id="conf-obs">—</span>
+          </div>
+
+          <!-- Ações de Envio (WhatsApp e E-mail) -->
+          <div class="space-y-3 pt-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-center text-stone-500">
+              Enviar comprovante automaticamente para:
+            </p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <a id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="py-3.5 px-5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm text-center transition-all shadow-md">
+                Enviar via WhatsApp
+              </a>
+              <a id="btn-email" href="#" class="py-3.5 px-5 rounded-full bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm text-center transition-all shadow-md">
+                Enviar Comprovante por E-mail
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <a href="agendamento.html" class="text-stone-500 hover:text-forest-950 font-medium">
+              ← Fazer outro agendamento
+            </a>
+            <a href="index.html" class="text-forest-900 hover:text-warmgold-500 font-semibold">
+              Voltar para a página inicial →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Recupera os dados salvos pela página agendamento.html
+    const rawData = sessionStorage.getItem('ultimoAgendamento');
+    const dados = rawData ? JSON.parse(rawData) : {
+      protocolo: 'CM-202601',
+      nome: 'Visitante Demonstração',
+      whatsapp: '(11) 99999-9999',
+      email: 'paciente@exemplo.com',
+      modalidade: 'Online (Videochamada)',
+      tipo: 'Primeira Consulta (Acolhimento)',
+      data: '10/12/2026',
+      horario: '14:00',
+      valor: 'R$ 180,00',
+      obs: 'Demonstração visual do comprovante.'
+    };
+
+    document.getElementById('conf-nome-topo').textContent = dados.nome;
+    document.getElementById('conf-protocolo').textContent = dados.protocolo;
+    document.getElementById('conf-nome').textContent = dados.nome;
+    document.getElementById('conf-contato').textContent = `${dados.whatsapp} • ${dados.email}`;
+    document.getElementById('conf-tipo').textContent = dados.tipo;
+    document.getElementById('conf-modalidade').textContent = dados.modalidade;
+    document.getElementById('conf-data-hora').textContent = `${dados.data} às ${dados.horario}`;
+    document.getElementById('conf-valor').textContent = dados.valor;
+    document.getElementById('conf-obs').textContent = dados.obs;
+
+    // Monta mensagem pronta para WhatsApp (troque o número 551199 pelo do seu cliente)
+    const telefoneClinica = '5511996702390';
+    const textoWhatsApp = encodeURIComponent(
+      `Olá! Acabei de solicitar um agendamento pelo site.\n\n` +
+      `*Protocolo:* ${dados.protocolo}\n` +
+      `*Nome:* ${dados.nome}\n` +
+      `*Sessão:* ${dados.tipo}\n` +
+      `*Modalidade:* ${dados.modalidade}\n` +
+      `*Data/Horário:* ${dados.data} às ${dados.horario}\n` +
+      `*E-mail:* ${dados.email}`
+    );
+    document.getElementById('btn-whatsapp').href = `https://wa.me/${telefoneClinica}?text=${textoWhatsApp}`;
+
+   
+// Monta e-mail pronto com assunto e resumo
+const assuntoEmail = encodeURIComponent(
+  `Comprovante de Agendamento (${dados.protocolo}) - Clara Monteiro`
+);
+
+const corpoEmail = encodeURIComponent(
+  `Olá, Clara Monteiro!\n\n` +
+  `Um novo agendamento foi realizado pelo site.\n\n` +
+  `Protocolo: ${dados.protocolo}\n` +
+  `Paciente: ${dados.nome}\n` +
+  `E-mail do paciente: ${dados.email}\n` +
+  `Sessão: ${dados.tipo}\n` +
+  `Modalidade: ${dados.modalidade}\n` +
+  `Data e Horário: ${dados.data} às ${dados.horario}\n` +
+  `Valor: ${dados.valor}\n\n` +
+  `Atenciosamente,\nSistema de Agendamento`
+);
+
+document.getElementById('btn-email').href =
+  `mailto:vendittifeitosamurilo@gmail.com?subject=${assuntoEmail}&body=${corpoEmail}`;
+
+  </script>
+</body>
+</html>
